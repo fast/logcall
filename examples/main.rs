@@ -1,5 +1,5 @@
 use logcall::logcall;
-use logforth::record::LevelFilter;
+use logforth::filter::LevelFilter;
 
 /// Logs the function call at the default `debug` level.
 #[logcall]
@@ -56,7 +56,7 @@ fn ping(a: i32) -> i32 {
 fn main() {
     logforth::starter_log::stdout()
         .filter(LevelFilter::All)
-        .apply();
+        .install();
 
     add(2, 3);
     multiply(2, 3);

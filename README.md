@@ -18,7 +18,7 @@ Logcall emits through `log`, so applications also need a logger. This example us
 [dependencies]
 log = "0.4"
 logcall = "0.2.0"
-logforth = { version = "0.30", features = ["starter-log"] }
+logforth = { version = "0.34.0", features = ["starter-log"] }
 ```
 
 ## Quick Start
@@ -27,7 +27,7 @@ Annotate functions with `#[logcall]` and configure logging with `logforth`:
 
 ```rust
 use logcall::logcall;
-use logforth::record::LevelFilter;
+use logforth::filter::LevelFilter;
 
 /// Logs the function call at the default `debug` level.
 #[logcall]
@@ -84,7 +84,7 @@ fn ping(a: i32) -> i32 {
 fn main() {
     logforth::starter_log::stdout()
         .filter(LevelFilter::All)
-        .apply();
+        .install();
 
     add(2, 3);
     multiply(2, 3);
@@ -107,15 +107,15 @@ cargo run --example main
 Sample output:
 
 ```plaintext
-2026-06-12T18:18:14.935453+08:00  DEBUG main: main.rs:5 main::add(a = 2, b = 3) => 5
-2026-06-12T18:18:14.935505+08:00   INFO main: main.rs:11 main::multiply(a = 2, b = 3) => 6
-2026-06-12T18:18:14.935514+08:00  ERROR main: main.rs:17 main::divide(a = 2, b = 0) => Err("Division by zero")
-2026-06-12T18:18:14.935520+08:00  ERROR main: main.rs:27 main::divide2(a = 2, b = 0) => Err("divide by zero")
-2026-06-12T18:18:14.935525+08:00   INFO main: main.rs:33 main::find_even(value = 4) => Some(4)
-2026-06-12T18:18:14.935529+08:00   WARN main: main.rs:33 main::find_even(value = 3) => None
-2026-06-12T18:18:14.935533+08:00  DEBUG main: main.rs:39 main::subtract(a = 3, ..) => 1
-2026-06-12T18:18:14.935537+08:00  DEBUG main: main.rs:45 main::negate(a = 5): -5
-2026-06-12T18:18:14.935542+08:00  DEBUG main: main.rs:51 main::ping(a = 42)
+2026-06-12T18:18:14.935453+08:00  DEBUG main: main.rs:5:0 main::add(a = 2, b = 3) => 5
+2026-06-12T18:18:14.935505+08:00   INFO main: main.rs:11:0 main::multiply(a = 2, b = 3) => 6
+2026-06-12T18:18:14.935514+08:00  ERROR main: main.rs:17:0 main::divide(a = 2, b = 0) => Err("Division by zero")
+2026-06-12T18:18:14.935520+08:00  ERROR main: main.rs:27:0 main::divide2(a = 2, b = 0) => Err("divide by zero")
+2026-06-12T18:18:14.935525+08:00   INFO main: main.rs:33:0 main::find_even(value = 4) => Some(4)
+2026-06-12T18:18:14.935529+08:00   WARN main: main.rs:33:0 main::find_even(value = 3) => None
+2026-06-12T18:18:14.935533+08:00  DEBUG main: main.rs:39:0 main::subtract(a = 3, ..) => 1
+2026-06-12T18:18:14.935537+08:00  DEBUG main: main.rs:45:0 main::negate(a = 5): -5
+2026-06-12T18:18:14.935542+08:00  DEBUG main: main.rs:51:0 main::ping(a = 42)
 ```
 
 ## Attribute Arguments
